@@ -1,0 +1,175 @@
+% ============================================================
+%  Tesis de licenciatura - archivo principal
+%  Compilar con:  latexmk -pdf main.tex
+%  (o bien: pdflatex -> biber -> pdflatex -> pdflatex)
+% ============================================================
+\documentclass[12pt,a4paper,oneside]{book} % "twoside,openright" para imprimir doble faz
+
+% ---------- Idioma y codificación ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel} % es-tabla: "Tabla" en lugar de "Cuadro"
+\usepackage[autostyle]{csquotes}                     % comillas con \enquote{...}
+\usepackage{microtype}
+
+% ---------- Página ----------
+\usepackage[a4paper,left=3cm,right=2.5cm,top=2.5cm,bottom=2.5cm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+
+% ---------- Matemática ----------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+% ---------- Figuras, tablas y listas ----------
+\usepackage{graphicx}
+\graphicspath{{figuras/}}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+
+% ---------- Código y algoritmos ----------
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\floatname{algorithm}{Algoritmo}
+% palabras clave del pseudocódigo en castellano
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Salida:}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{entonces}}
+\algrenewcommand\algorithmicelse{\textbf{si no}}
+\algrenewcommand\algorithmicfor{\textbf{para}}
+\algrenewcommand\algorithmicforall{\textbf{para cada}}
+\algrenewcommand\algorithmicwhile{\textbf{mientras}}
+\algrenewcommand\algorithmicdo{\textbf{hacer}}
+\algrenewcommand\algorithmicend{\textbf{fin}}
+\algrenewcommand\algorithmicreturn{\textbf{devolver}}
+\renewcommand{\lstlistingname}{Código}
+\lstset{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{green!45!black}\itshape,
+  stringstyle=\color{red!60!black},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  frame=single,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4,
+  captionpos=b,
+  extendedchars=true,
+  % permite acentos dentro del código
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+           {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+
+% ---------- Notas pendientes: \todo{...} ----------
+\setlength{\marginparwidth}{2cm}
+\usepackage[spanish,textsize=footnotesize]{todonotes} % agregar "disable" en la versión final
+
+% ---------- Bibliografía ----------
+\usepackage[backend=biber,style=numeric-comp,sorting=nyt]{biblatex}
+\addbibresource{bibliografia.bib}
+
+% ---------- Datos de la tesis (COMPLETAR) ----------
+\newcommand{\titulotesis}{Título de la tesis}
+\newcommand{\autortesis}{Nombre y Apellido}
+\newcommand{\directortesis}{Nombre del director o directora}
+\newcommand{\carreratesis}{Licenciatura en \ldots}
+\newcommand{\facultadtesis}{Facultad}
+\newcommand{\universidadtesis}{Universidad}
+\newcommand{\fechatesis}{Ciudad, mes de año}
+
+% ---------- Hipervínculos (hyperref casi al final, cleveref después) ----------
+\usepackage[hidelinks]{hyperref} % para enlaces de color: [colorlinks,allcolors=blue]
+\hypersetup{
+  pdftitle={\titulotesis},
+  pdfauthor={\autortesis},
+  bookmarksnumbered=true
+}
+\usepackage[spanish,nameinlink]{cleveref} % \cref{...} escribe "figura 1.1", "capítulo 2", etc.
+\crefname{table}{tabla}{tablas}
+\Crefname{table}{Tabla}{Tablas}
+\crefname{listing}{código}{códigos}
+\Crefname{listing}{Código}{Códigos}
+\crefname{algorithm}{algoritmo}{algoritmos}
+\Crefname{algorithm}{Algoritmo}{Algoritmos}
+
+% ---------- Teoremas ----------
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[chapter]
+\newtheorem{lema}{Lema}[chapter]
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}[chapter]
+\newtheorem{ejemplo}{Ejemplo}[chapter]
+\crefname{teorema}{teorema}{teoremas}
+\crefname{lema}{lema}{lemas}
+\crefname{definicion}{definición}{definiciones}
+\crefname{ejemplo}{ejemplo}{ejemplos}
+
+% Para compilar solo algunos capítulos mientras escribís:
+% \includeonly{capitulos/introduccion,capitulos/tecnica}
+
+\begin{document}
+
+% ============================ Portada ============================
+\frontmatter
+\begin{titlepage}
+  \centering
+  {\Large\scshape \universidadtesis\par}
+  \vspace{0.3cm}
+  {\large \facultadtesis\par}
+  % \vspace{1cm}\includegraphics[width=3.5cm]{logo}\par
+  \vfill
+  {\huge\bfseries \titulotesis\par}
+  \vspace{1.5cm}
+  {\large Tesis presentada para obtener el título de\par
+   \carreratesis\par}
+  \vspace{1.5cm}
+  {\Large \autortesis\par}
+  \vspace{1cm}
+  {\large Dirección: \directortesis\par}
+  \vfill
+  {\large \fechatesis\par}
+\end{titlepage}
+
+% ============================ Resumen ============================
+\chapter{Resumen}
+Resumen de la tesis: problema, propuesta, resultados principales.
+
+\medskip
+\noindent\textbf{Palabras clave:} palabra 1, palabra 2, palabra 3.
+
+% ============================ Índices ============================
+\tableofcontents
+% \listoffigures
+% \listoftables
+
+% ============================ Capítulos ==========================
+\mainmatter
+\include{capitulos/introduccion}
+\include{capitulos/motivacion}
+\include{capitulos/background}
+\include{capitulos/tecnica}
+\include{capitulos/implementacion}
+\include{capitulos/evaluacion}
+\include{capitulos/conclusiones}
+
+% ========================== Bibliografía =========================
+\backmatter
+\printbibliography[heading=bibintoc,title={Bibliografía}]
+
+\end{document}

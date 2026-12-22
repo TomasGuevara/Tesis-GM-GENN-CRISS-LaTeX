@@ -1,0 +1,47 @@
+\chapter{Técnica}
+\label{cap:tecnica}
+
+% La idea, independiente de lenguajes, bibliotecas y herramientas concretas.
+\todo[inline]{Describir la técnica propuesta.}
+
+\section{Visión general}
+\label{sec:vision-general}
+
+La \cref{fig:esquema} resume las etapas de la técnica.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      etapa/.style={draw,rounded corners,minimum width=2.6cm,minimum height=1cm}]
+    \node[etapa] (a) at (0,0)   {Entrada};
+    \node[etapa] (b) at (4.5,0) {Proceso};
+    \node[etapa] (c) at (9,0)   {Salida};
+    \draw[->,thick] (a) -- (b);
+    \draw[->,thick] (b) -- (c);
+  \end{tikzpicture}
+  % Para usar una imagen de la carpeta figuras/:
+  % \includegraphics[width=0.8\textwidth]{nombre-del-archivo}
+  \caption{Esquema general de la técnica.}
+  \label{fig:esquema}
+\end{figure}
+
+\section{Algoritmo}
+\label{sec:algoritmo}
+
+El \cref{alg:tecnica} presenta el procedimiento.
+
+\begin{algorithm}[htbp]
+  \caption{Nombre del algoritmo}
+  \label{alg:tecnica}
+  \begin{algorithmic}[1]
+    \Require Un conjunto de elementos $E$
+    \Ensure Un conjunto de resultados $R$
+    \State $R \gets \emptyset$
+    \ForAll{$e \in E$}
+      \If{$e$ cumple la condición}
+        \State $R \gets R \cup \{e\}$
+      \EndIf
+    \EndFor
+    \State \Return $R$
+  \end{algorithmic}
+\end{algorithm}
