@@ -1,0 +1,15 @@
+.DS_Store
+capitulos/background.aux
+capitulos/conclusiones.aux
+capitulos/evaluacion.aux
+capitulos/implementacion.aux
+capitulos/introduccion.aux
+capitulos/motivacion.aux
+capitulos/tecnica.aux
+main.aux
+main.bcf
+main.log
+main.out
+main.pdf
+main.run.xml
+main.toc
